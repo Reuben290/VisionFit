@@ -1,6 +1,6 @@
 /* VisionFit — product demo logic. Everything runs locally in the browser. */
 (() => {
-  const { garmentSVG, WARDROBE, SLOT, pairScore, hexToHsl } = window.VF;
+  const { garmentSVG, itemVisual, WARDROBE, SLOT, pairScore, hexToHsl } = window.VF;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -22,13 +22,10 @@
   /* ================= HERO RAIL ================= */
   const hook = `<svg class="hanger__hook" viewBox="0 0 40 34"><path d="M20 30 L20 20 Q20 14 25 12 Q30 9 28 4 Q25 0 20 2" fill="none" stroke="#c9c0b2" stroke-width="2.2" stroke-linecap="round"/><path d="M2 32 L20 22 L38 32" fill="none" stroke="#c9c0b2" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   const railItems = [
-    { g: { type: "tee", color: "#1d1c1b", fabric: "cotton", length: 30 }, n: "Boxy tee", c: "Black / 01" },
-    { g: { type: "hoodie", color: "#e2541b", fabric: "knit" }, n: "Street hoodie", c: "Blood orange / 02" },
-    { g: { type: "shirt", color: "#2a2622", pattern: "kente", fabric: "cotton" }, n: "Kente shirt", c: "Heritage / 03" },
-    { g: { type: "jacket", color: "#d9d3c7", fabric: "cotton" }, n: "Field jacket", c: "Concept / 04" },
-  ];
+    { id: 2, c: "Black / 01" }, { id: 6, c: "Off-duty / 02" }, { id: 5, c: "Gingham / 03" }, { id: 8, c: "Tailoring / 04" },
+  ].map((r) => ({ ...r, it: WARDROBE.find((w) => w.id === r.id) }));
   $("#heroRail").innerHTML = railItems
-    .map((r, i) => `<div class="hanger" style="--d:${-i * 1.3}s">${hook}<div class="hanger__g">${garmentSVG(r.g)}</div><p class="hanger__tag mono"><b>${r.n}</b>${r.c}</p></div>`)
+    .map((r, i) => `<div class="hanger" style="--d:${-i * 1.3}s">${hook}<div class="hanger__g">${itemVisual(r.it)}</div><p class="hanger__tag mono"><b>${r.it.name}</b>${r.c}</p></div>`)
     .join("");
 
   /* ================= CLOSET ================= */
@@ -63,7 +60,7 @@
             return `<button class="card ${cls}" data-id="${it.id}" style="--i:${i * 0.03}s" data-cursor="Match">
               ${it.concept ? '<span class="card__badge">Concept</span>' : ""}
               ${selected && it.id !== selected.id && compatibleSlot ? `<span class="card__score">${Math.round(s * 100)}</span>` : ""}
-              <div class="card__img">${garmentSVG(it)}</div>
+              <div class="card__img">${itemVisual(it)}</div>
               <p class="card__name">${it.name}</p>
               <p class="card__tags mono">${tagLine(it)}</p>
             </button>`;
@@ -86,9 +83,9 @@
       .sort((a, b) => b.score - a.score)
       .slice(0, 4);
     matcher.innerHTML = `<p class="mono matcher__label">What goes with this?</p>
-      <div class="matcher__hero">${garmentSVG(selected)}<div><b>${selected.name}</b><small class="mono dim">${tagLine(selected)}</small></div></div>
+      <div class="matcher__hero">${itemVisual(selected)}<div><b>${selected.name}</b><small class="mono dim">${tagLine(selected)}</small></div></div>
       <ul class="matcher__list">${others
-        .map((o, i) => `<li style="--i:${i * 0.06}s">${garmentSVG(o.w)}<div>${o.w.name}<small>${o.why[0].toUpperCase() + o.why.slice(1)}</small></div><span class="mono">${Math.round(o.score * 100)}</span></li>`)
+        .map((o, i) => `<li style="--i:${i * 0.06}s">${itemVisual(o.w)}<div>${o.w.name}<small>${o.why[0].toUpperCase() + o.why.slice(1)}</small></div><span class="mono">${Math.round(o.score * 100)}</span></li>`)
         .join("")}</ul>`;
   }
 
@@ -225,7 +222,7 @@
     const fl = $("#flatlay");
     const paint = () => {
       fl.classList.remove("is-spinning");
-      fl.innerHTML = order.filter(([, it]) => it).map(([k, it], i) => `<div class="piece piece--${k}" style="--i:${i * 0.08}s">${garmentSVG(it)}<span>${it.name}</span></div>`).join("");
+      fl.innerHTML = order.filter(([, it]) => it).map(([k, it], i) => `<div class="piece piece--${k}" style="--i:${i * 0.08}s">${itemVisual(it)}<span>${it.name}</span></div>`).join("");
       $("#why").innerHTML = r.reasons.map((t, i) => `<li style="--i:${0.2 + i * 0.07}s">${t}</li>`).join("");
     };
     if (animate && fl.children.length) { fl.classList.add("is-spinning"); setTimeout(paint, 300); } else paint();
@@ -447,14 +444,14 @@
   function renderTracker() {
     const real = WARDROBE.filter((w) => !w.concept);
     $("#gems").innerHTML = [...real].sort((a, b) => b.last - a.last).slice(0, 3)
-      .map((w) => `<li>${garmentSVG(w)}<div>You haven't worn your ${w.name.toLowerCase()} in ${w.last} days.<small>Tap Dress me with Mood: Bold</small></div></li>`).join("");
+      .map((w) => `<li>${itemVisual(w)}<div>You haven't worn your ${w.name.toLowerCase()} in ${w.last} days.<small>Tap Dress me with Mood: Bold</small></div></li>`).join("");
     const cpw = [...real].map((w) => ({ w, v: w.cost / Math.max(1, w.wears) })).sort((a, b) => b.v - a.v);
     const sel = [...cpw.slice(0, 3), ...cpw.slice(-2)];
     const maxV = sel[0].v;
     $("#cpw").innerHTML = sel.map(({ w, v }) => `<li><div class="row"><span>${w.name}</span><span>$${v.toFixed(2)}</span></div><div class="bar"><i style="--w:${Math.max(4, (v / maxV) * 100)}%"></i></div></li>`).join("");
     const base = goodOutfits(real);
     $("#gap").innerHTML = GAP_CANDIDATES.map((c) => ({ c, d: goodOutfits([...real, c]) - base })).sort((a, b) => b.d - a.d).slice(0, 3)
-      .map(({ c, d }) => `<li>${garmentSVG(c)}<div>${c.name}<small><b>+${d}</b> new outfits</small></div></li>`).join("");
+      .map(({ c, d }) => `<li><span class="gap__plus" style="--c:${c.color}">+</span><div>${c.name}<small><b>+${d}</b> new outfits</small></div></li>`).join("");
     renderPack();
   }
 
@@ -471,7 +468,7 @@
     const best = (s, n) => real.filter((w) => slotOf(w) === s).sort((x, y) => versatility(y) - versatility(x)).slice(0, n);
     const tops = best("top", t), bottoms = best("bottom", b), shoes = best("shoes", days > 7 ? 2 : 1), outer = best("outer", 1);
     const all = [...tops, ...bottoms, ...outer, ...shoes];
-    $("#pack").innerHTML = all.map((w, i) => `<div class="p" style="--i:${i * 0.04}s" title="${w.name}">${garmentSVG(w)}</div>`).join("");
+    $("#pack").innerHTML = all.map((w, i) => `<div class="p" style="--i:${i * 0.04}s" title="${w.name}">${itemVisual(w)}</div>`).join("");
     $("#packTxt").textContent = `${all.length} pieces, ${tops.length * bottoms.length} outfits. Everything fits in a carry-on.`;
   }
   $("#trip").addEventListener("input", renderPack);

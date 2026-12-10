@@ -142,24 +142,24 @@ const SLOT = {
 };
 
 const WARDROBE = [
-  { id: 1, name: "Heavyweight tee", type: "tee", color: "#f1ede4", colorName: "ecru", fabric: "cotton", formality: 1, warmth: 1, cost: 28, wears: 41, last: 2 },
-  { id: 2, name: "Boxy tee", type: "tee", color: "#1d1c1b", colorName: "black", fabric: "cotton", formality: 1, warmth: 1, cost: 24, wears: 37, last: 1 },
-  { id: 3, name: "Oxford shirt", type: "shirt", color: "#bcd0e8", colorName: "sky blue", fabric: "cotton", pattern: "pinstripe", formality: 4, warmth: 2, cost: 55, wears: 9, last: 18 },
-  { id: 4, name: "Linen shirt", type: "shirt", color: "#e6dcc6", colorName: "sand", fabric: "linen", formality: 3, warmth: 1, cost: 48, wears: 6, last: 34 },
-  { id: 5, name: "Kente shirt", type: "shirt", color: "#2a2622", colorName: "black", fabric: "cotton", pattern: "kente", formality: 4, warmth: 2, cost: 70, wears: 4, last: 63 },
-  { id: 6, name: "Street hoodie", type: "hoodie", color: "#e2541b", colorName: "blood orange", fabric: "knit", formality: 1, warmth: 4, cost: 65, wears: 22, last: 5 },
-  { id: 7, name: "Off-duty hoodie", type: "hoodie", color: "#d9d3c7", colorName: "warm grey", fabric: "knit", formality: 1, warmth: 4, cost: 60, wears: 15, last: 9 },
-  { id: 8, name: "Cognac bomber", type: "jacket", color: "#7a2e1d", colorName: "cognac", fabric: "leather", formality: 3, warmth: 4, cost: 180, wears: 12, last: 21 },
-  { id: 9, name: "Field jacket", type: "jacket", color: "#5b6142", colorName: "olive", fabric: "cotton", formality: 2, warmth: 3, cost: 95, wears: 3, last: 71 },
-  { id: 10, name: "Wool blazer", type: "jacket", color: "#262b36", colorName: "navy", fabric: "cotton", formality: 5, warmth: 3, cost: 160, wears: 5, last: 40 },
-  { id: 11, name: "Raw denim", type: "trousers", color: "#2c3a55", colorName: "indigo", fabric: "denim", formality: 2, warmth: 3, cost: 90, wears: 58, last: 1 },
-  { id: 12, name: "Pleated trousers", type: "trousers", color: "#1f1e1d", colorName: "charcoal", fabric: "cotton", formality: 4, warmth: 3, cost: 75, wears: 14, last: 11 },
-  { id: 13, name: "Cargo shorts", type: "shorts", color: "#b5a283", colorName: "khaki", fabric: "cotton", formality: 1, warmth: 1, cost: 35, wears: 8, last: 27 },
-  { id: 14, name: "Ankara midi skirt", type: "skirt", color: "#c2410c", colorName: "rust", fabric: "cotton", pattern: "ankara", formality: 3, warmth: 2, cost: 52, wears: 2, last: 88 },
-  { id: 15, name: "Slip dress", type: "dress", color: "#6b1f2a", colorName: "burgundy", fabric: "silk", formality: 4, warmth: 1, cost: 120, wears: 3, last: 52 },
-  { id: 16, name: "Court sneakers", type: "sneaker", color: "#f4f1ea", colorName: "white", fabric: "leather", formality: 2, warmth: 2, cost: 85, wears: 64, last: 1 },
-  { id: 17, name: "Chelsea boots", type: "boot", color: "#3b2a20", colorName: "dark brown", fabric: "suede", formality: 4, warmth: 3, cost: 140, wears: 19, last: 6 },
-  { id: 18, name: "Runner", type: "sneaker", color: "#1d1c1b", colorName: "black", fabric: "knit", formality: 1, warmth: 2, cost: 110, wears: 30, last: 3 },
+  { id: 1, img: "tee-white", name: "Graphic tee", type: "tee", color: "#efede6", colorName: "white", pattern: "graphic", fabric: "cotton", formality: 1, warmth: 1, cost: 28, wears: 41, last: 2 },
+  { id: 2, img: "tee-black", name: "Black tee", type: "tee", color: "#1b1b1b", colorName: "black", fabric: "cotton", formality: 1, warmth: 1, cost: 24, wears: 37, last: 1 },
+  { id: 3, img: "shirt-blue", name: "Light blue shirt", type: "shirt", color: "#b9cfe6", colorName: "sky blue", fabric: "cotton", formality: 4, warmth: 2, cost: 55, wears: 9, last: 18 },
+  { id: 4, img: "shirt-linen", name: "Linen tunic shirt", type: "shirt", color: "#ece6d6", colorName: "sand", fabric: "linen", formality: 3, warmth: 1, cost: 48, wears: 6, last: 34 },
+  { id: 5, img: "shirt-check", name: "Gingham shirt", type: "shirt", color: "#c9d3ea", colorName: "blue", pattern: "checks", fabric: "cotton", formality: 3, warmth: 2, cost: 45, wears: 4, last: 63 },
+  { id: 6, img: "hoodie-white", name: "Zip hoodie", type: "hoodie", color: "#eeeeee", colorName: "white", fabric: "knit", formality: 1, warmth: 4, cost: 60, wears: 22, last: 5 },
+  { id: 7, img: "blazer-cord", name: "Corduroy blazer", type: "jacket", color: "#2e211b", colorName: "dark brown", fabric: "velvet", formality: 4, warmth: 3, cost: 140, wears: 12, last: 21 },
+  { id: 8, img: "blazer-navy", name: "Navy double-breasted", type: "jacket", color: "#2b3550", colorName: "navy", fabric: "cotton", formality: 5, warmth: 3, cost: 160, wears: 5, last: 40 },
+  { id: 9, img: "coat-leather", name: "Leather coat", type: "jacket", color: "#1c1c1e", colorName: "black", fabric: "leather", formality: 3, warmth: 5, cost: 180, wears: 3, last: 71 },
+  { id: 10, img: "jeans-blue", name: "Flared jeans", type: "trousers", color: "#3a5a8c", colorName: "indigo", fabric: "denim", formality: 2, warmth: 3, cost: 90, wears: 58, last: 1 },
+  { id: 11, img: "jeans-black", name: "Black studded jeans", type: "trousers", color: "#2a2a2c", colorName: "black", fabric: "denim", formality: 2, warmth: 3, cost: 75, wears: 14, last: 11 },
+  { id: 12, img: "shorts-white", name: "White twill shorts", type: "shorts", color: "#efebe1", colorName: "white", fabric: "cotton", formality: 1, warmth: 1, cost: 35, wears: 8, last: 27 },
+  { id: 13, img: "skirt-patchwork", name: "Patchwork maxi skirt", type: "skirt", color: "#c8452c", colorName: "rust", pattern: "floral", fabric: "cotton", formality: 3, warmth: 2, cost: 52, wears: 2, last: 88 },
+  { id: 14, img: "dress-purple", name: "Belted shift dress", type: "dress", color: "#4b4f9a", colorName: "violet", fabric: "silk", formality: 4, warmth: 1, cost: 120, wears: 3, last: 52 },
+  { id: 15, img: "sneaker-white", name: "Fringe canvas shoes", type: "sneaker", color: "#e9e6e0", colorName: "white", fabric: "linen", formality: 2, warmth: 2, cost: 85, wears: 64, last: 1 },
+  { id: 16, img: "boots-brown", name: "Lace-up boots", type: "boot", color: "#6b4a38", colorName: "brown", fabric: "leather", formality: 4, warmth: 3, cost: 140, wears: 19, last: 6 },
+  { id: 17, img: "sneaker-red", name: "Suede sneakers", type: "sneaker", color: "#a33a2c", colorName: "red", fabric: "suede", formality: 1, warmth: 2, cost: 70, wears: 30, last: 3 },
+  { id: 18, img: "boots-black", name: "Black riding boots", type: "boot", color: "#1f1d1c", colorName: "black", fabric: "leather", formality: 3, warmth: 4, cost: 150, wears: 9, last: 45 },
 ].map((it) => ({ pattern: "solid", length: 40, ...it }));
 
 /* ---------- Colour logic ---------- */
@@ -204,4 +204,11 @@ function pairScore(a, b) {
   return { score: Math.max(0, Math.min(1, score)), why };
 }
 
-window.VF = { garmentSVG, WARDROBE, SLOT, pairScore, hexToHsl, FABRIC };
+/** Real photo when the item has one, drawn SVG otherwise (Studio concepts, avatar). */
+function itemVisual(it) {
+  return it.img
+    ? `<img src="assets/clothes/${it.img}.webp" alt="${it.name}" loading="lazy" decoding="async" draggable="false" />`
+    : garmentSVG(it);
+}
+
+window.VF = { itemVisual, garmentSVG, WARDROBE, SLOT, pairScore, hexToHsl, FABRIC };
