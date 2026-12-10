@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VisionFit — See it. Style it. Wear it.</title>
+  <meta name="description" content="VisionFit turns the clothes you already own into a digital wardrobe, with an AI stylist and an avatar that wears your outfits first." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="VisionFit home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 6 L16 27 L28 6 L22 6 L16 17 L10 6 Z" fill="currentColor"/><circle cx="16" cy="6" r="3" fill="var(--accent)"/></svg>
+      <span>VisionFit</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <div class="dropdown">
+        <button class="nav__link dropdown__toggle" aria-expanded="false" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3 L5 7 L9 3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
+        <div class="dropdown__menu" role="menu">
+          <a href="#wardrobe" role="menuitem"><span class="mono">01</span><b>Digital wardrobe</b><small>Snap, tag, search your closet</small></a>
+          <a href="#dressme" role="menuitem"><span class="mono">02</span><b>Dress me</b><small>Outfits ranked by weather and plans</small></a>
+          <a href="#avatar" role="menuitem"><span class="mono">03</span><b>Avatar try-on</b><small>See it on you before you wear it</small></a>
+          <a href="#studio" role="menuitem"><span class="mono">04</span><b>Creative Studio</b><small>Recut, recolour, design from scratch</small></a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="nav__link dropdown__toggle" aria-expanded="false" aria-haspopup="true">Play <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3 L5 7 L9 3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
+        <div class="dropdown__menu" role="menu">
+          <a href="#tracker" role="menuitem"><span class="mono">05</span><b>Wear tracker</b><small>Cost per wear, forgotten gems</small></a>
+          <a href="#dna" role="menuitem"><span class="mono">06</span><b>Style DNA</b><small>Four questions, one archetype</small></a>
+          <a href="#social" role="menuitem"><span class="mono">07</span><b>Challenges &amp; swaps</b><small>Fit checks, streaks, runway</small></a>
+        </div>
+      </div>
+      <a href="#roadmap" class="nav__link">Roadmap</a>
+    </nav>
+    <a href="#dressme" class="btn btn--accent btn--sm magnetic" data-cursor="Go">Dress me</a>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero spotlight" id="hero">
+      <div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero__bgword parallax" data-depth="0.15" aria-hidden="true">VISIONFIT</div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow mono reveal">// AI fashion assistant · Accra → everywhere</p>
+          <h1 class="hero__title">
+            <span class="line"><span>See it.</span></span>
+            <span class="line"><span><em class="serif">Style</em> it.</span></span>
+            <span class="line"><span>Wear it<b class="accent">.</b></span></span>
+          </h1>
+          <p class="hero__lede reveal">Most people wear a fifth of what they own. VisionFit learns the other four fifths, picks the outfit for today's weather and plans, and shows it on an avatar of you before you get dressed.</p>
+          <div class="hero__cta reveal">
+            <a href="#dressme" class="btn btn--accent magnetic" data-cursor="Try">Dress me now</a>
+            <a href="#wardrobe" class="btn btn--ghost magnetic" data-cursor="Open">Open the closet</a>
+          </div>
+        </div>
+
+        <div class="hero__rail parallax" data-depth="0.4">
+          <div class="rail__bar"></div>
+          <div class="rail__items" id="heroRail"></div>
+        </div>
+      </div>
+
+      <div class="hero__meta">
+        <span class="mono">Capsule 001</span>
+        <span class="mono">18 items · 312 outfits</span>
+        <span class="mono scroll-hint">Scroll <i></i></span>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Monochrome Monday</span><b>✕</b><span>Thrift flip</span><b>✕</b><span>30-day no-repeat</span><b>✕</b><span>Afro-futurism</span><b>✕</b><span>Rewore 50 items</span><b>✕</b><span>Eco Hero</span><b>✕</b>
+        <span>Monochrome Monday</span><b>✕</b><span>Thrift flip</span><b>✕</b><span>30-day no-repeat</span><b>✕</b><span>Afro-futurism</span><b>✕</b><span>Rewore 50 items</span><b>✕</b><span>Eco Hero</span><b>✕</b>
+      </div>
+    </div>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="section section--bone problem">
+      <div class="wrap problem__grid">
+        <p class="eyebrow mono reveal">// The problem</p>
+        <div class="problem__big reveal">
+          <span class="count" data-to="20">0</span><span class="pct">%</span>
+        </div>
+        <div class="problem__text">
+          <h2 class="h2 reveal">of your wardrobe does all the work. The rest waits on a hanger.</h2>
+          <ul class="problem__list">
+            <li class="reveal"><span class="mono">A</span>Mornings lost staring at a full closet with "nothing to wear".</li>
+            <li class="reveal"><span class="mono">B</span>Shopping for the fourth black tee because you forgot the other three.</li>
+            <li class="reveal"><span class="mono">C</span>Good pieces bought for one event and never worn again.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WARDROBE ============ -->
+    <section class="section section--ink spotlight" id="wardrobe">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow mono reveal">01 / Digital wardrobe</p>
+          <h2 class="h1 reveal">Your closet,<br /><em class="serif">searchable</em>.</h2>
+          <p class="section__lede reveal">Every photo gets its background removed and is tagged for category, colour, pattern, fabric and formality. Pick a piece to see what goes with it.</p>
+        </div>
+
+        <div class="closet">
+          <div class="closet__bar reveal">
+            <label class="search">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11 L15 15" stroke="currentColor" stroke-width="1.5"/></svg>
+              <input id="closetSearch" type="search" placeholder='Try "blue shirt" or "leather"' autocomplete="off" />
+            </label>
+            <div class="chips" id="closetFilters" role="group" aria-label="Filter by category">
+              <button class="chip is-on" data-f="all">All</button>
+              <button class="chip" data-f="top">Tops</button>
+              <button class="chip" data-f="bottom">Bottoms</button>
+              <button class="chip" data-f="outer">Outerwear</button>
+              <button class="chip" data-f="dress">Dresses</button>
+              <button class="chip" data-f="shoes">Shoes</button>
+              <button class="chip" data-f="concept">Concepts</button>
+            </div>
+          </div>
+          <div class="closet__body">
+            <div class="closet__grid" id="closetGrid"></div>
+            <aside class="matcher" id="matcher" aria-live="polite">
+              <p class="mono matcher__label">What goes with this?</p>
+              <div class="matcher__empty">
+                <p>Pick any item.</p>
+                <small>Matches are scored on colour harmony, pattern rules and formality.</small>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DRESS ME ============ -->
+    <section class="section section--bone" id="dressme">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow mono reveal">02 / Dress me</p>
+          <h2 class="h1 reveal">One tap.<br />One <em class="serif">reason</em> per pick.</h2>
+        </div>
+
+        <div class="dress">
+          <div class="dress__controls reveal">
+            <div class="ctrl">
+              <div class="ctrl__row"><span class="mono">Temperature</span><output id="tempOut" class="mono">24°C</output></div>
+              <input type="range" id="temp" min="-2" max="36" value="24" aria-label="Temperature" />
+            </div>
+            <div class="ctrl">
+              <span class="mono">Sky</span>
+              <div class="chips" id="sky">
+                <button class="chip is-on" data-v="sun">Sun</button>
+                <button class="chip" data-v="cloud">Cloud</button>
+                <button class="chip" data-v="rain">Rain</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <span class="mono">Occasion</span>
+              <div class="chips" id="occasion">
+                <button class="chip is-on" data-v="campus">Campus</button>
+                <button class="chip" data-v="interview">Interview</button>
+                <button class="chip" data-v="date">Date</button>
+                <button class="chip" data-v="wedding">Wedding</button>
+                <button class="chip" data-v="church">Church</button>
+                <button class="chip" data-v="beach">Beach</button>
+                <button class="chip" data-v="gym">Gym</button>
+              </div>
+            </div>
+            <div class="ctrl">
+              <span class="mono">Mood</span>
+              <div class="chips" id="mood">
+                <button class="chip is-on" data-v="any">Any</button>
+                <button class="chip" data-v="bold">Bold</button>
+                <button class="chip" data-v="cosy">Cosy</button>
+                <button class="chip" data-v="quiet">Quiet</button>
+              </div>
+            </div>
+            <div class="dress__btns">
+              <button class="btn btn--ink magnetic" id="dressBtn" data-cursor="Style">Dress me</button>
+              <button class="btn btn--ghost-ink magnetic" id="rouletteBtn" data-cursor="Spin">Outfit roulette</button>
+            </div>
+          </div>
+
+          <div class="dress__result tilt" id="dressCard">
+            <div class="tilt__glare"></div>
+            <div class="dress__top">
+              <span class="mono" id="dressContext">Campus · 24°C · sun</span>
+              <span class="score mono" id="dressScore">—</span>
+            </div>
+            <div class="flatlay" id="flatlay"></div>
+            <ol class="why" id="why"></ol>
+            <div class="rate">
+              <span class="mono">Rate it</span>
+              <button class="rate__btn" data-r="1" aria-label="Thumbs up">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 10v11H3V10zm2 11h8.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A1.6 1.6 0 0 0 13.2 4L9 10z" fill="currentColor"/></svg></button>
+              <button class="rate__btn" data-r="-1" aria-label="Thumbs down">
+                <svg viewBox="0 0 24 24" width="18" height="18" style="transform:rotate(180deg)"><path d="M7 10v11H3V10zm2 11h8.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A1.6 1.6 0 0 0 13.2 4L9 10z" fill="currentColor"/></svg></button>
+              <span class="rate__msg mono" id="rateMsg"></span>
+              <button class="btn btn--ink btn--sm magnetic" id="wearBtn">Wear this</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVATAR ============ -->
+    <section class="section section--ink spotlight" id="avatar">
+      <div class="wrap avatar">
+        <div class="avatar__copy">
+          <p class="eyebrow mono reveal">03 / Avatar try-on</p>
+          <h2 class="h1 reveal">Wear it <em class="serif">before</em><br />you wear it.</h2>
+          <p class="section__lede reveal">Your avatar wears whatever Dress me picked. Change the scene and the light, give it a spin. Built for every body, skin tone and head covering.</p>
+
+          <div class="ctrl reveal">
+            <span class="mono">Skin tone</span>
+            <div class="swatches" id="skin"></div>
+          </div>
+          <div class="ctrl reveal">
+            <span class="mono">Hair &amp; head</span>
+            <div class="chips chips--dark" id="hair">
+              <button class="chip is-on" data-v="fade">Fade</button>
+              <button class="chip" data-v="afro">Afro</button>
+              <button class="chip" data-v="locs">Locs</button>
+              <button class="chip" data-v="long">Long</button>
+              <button class="chip" data-v="wrap">Head wrap</button>
+              <button class="chip" data-v="hijab">Hijab</button>
+            </div>
+          </div>
+          <div class="ctrl reveal">
+            <div class="ctrl__row"><span class="mono">Build</span><output class="mono" id="buildOut">Regular</output></div>
+            <input type="range" id="build" min="0.82" max="1.24" step="0.01" value="1" aria-label="Build" />
+          </div>
+          <div class="ctrl reveal">
+            <span class="mono">Scene</span>
+            <div class="chips chips--dark" id="scene">
+              <button class="chip is-on" data-v="studio">Studio</button>
+              <button class="chip" data-v="office">Office</button>
+              <button class="chip" data-v="beach">Beach</button>
+              <button class="chip" data-v="club">Club</button>
+              <button class="chip" data-v="wedding">Wedding hall</button>
+            </div>
+          </div>
+          <div class="avatar__btns reveal">
+            <button class="btn btn--accent btn--sm magnetic" id="spinBtn">Spin</button>
+            <button class="btn btn--ghost btn--sm magnetic" id="walkBtn">Catwalk</button>
+            <button class="btn btn--ghost btn--sm magnetic" id="nightBtn">Night light</button>
+          </div>
+        </div>
+
+        <div class="stage scene-studio" id="stage">
+          <div class="stage__rays" aria-hidden="true"></div>
+          <div class="stage__floor" aria-hidden="true"></div>
+          <div class="stage__fig" id="fig"></div>
+          <span class="stage__tag mono" id="stageTag">Studio · day</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="section section--bone" id="studio">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow mono reveal">04 / Creative Studio</p>
+          <h2 class="h1 reveal">Made for<br /><em class="serif">making</em><b class="accent">.</b></h2>
+          <p class="section__lede reveal">Type a garment, or build one by hand. Saved designs go into your closet as concept pieces, and the stylist will use them in outfits.</p>
+        </div>
+
+        <div class="studio">
+          <div class="studio__canvas tilt" id="studioCanvas">
+            <div class="tilt__glare"></div>
+            <div class="studio__garment" id="studioGarment"></div>
+            <div class="studio__spec mono" id="studioSpec"></div>
+          </div>
+
+          <div class="studio__panel">
+            <form class="prompt reveal" id="promptForm" autocomplete="off">
+              <label class="mono" for="promptIn">Describe it</label>
+              <div class="prompt__row">
+                <input id="promptIn" placeholder="cropped olive hoodie in kente" />
+                <button class="btn btn--ink btn--sm magnetic" type="submit">Build</button>
+              </div>
+              <small class="prompt__hint">Reads colour, pattern, fabric, garment and length words. Try "long navy silk dress with dots".</small>
+            </form>
+
+            <div class="ctrl reveal">
+              <span class="mono">Garment</span>
+              <div class="chips" id="sType">
+                <button class="chip is-on" data-v="hoodie">Hoodie</button>
+                <button class="chip" data-v="tee">Tee</button>
+                <button class="chip" data-v="shirt">Shirt</button>
+                <button class="chip" data-v="jacket">Jacket</button>
+                <button class="chip" data-v="dress">Dress</button>
+                <button class="chip" data-v="skirt">Skirt</button>
+                <button class="chip" data-v="trousers">Trousers</button>
+              </div>
+            </div>
+            <div class="ctrl reveal">
+              <span class="mono">Colour</span>
+              <div class="swatches" id="sColor"></div>
+            </div>
+            <div class="ctrl reveal">
+              <span class="mono">Pattern</span>
+              <div class="chips" id="sPattern">
+                <button class="chip is-on" data-v="solid">Solid</button>
+                <button class="chip" data-v="stripes">Stripes</button>
+                <button class="chip" data-v="checks">Checks</button>
+                <button class="chip" data-v="dots">Dots</button>
+                <button class="chip" data-v="floral">Floral</button>
+                <button class="chip" data-v="kente">Kente</button>
+                <button class="chip" data-v="ankara">Ankara</button>
+                <button class="chip" data-v="tiedye">Tie-dye</button>
+                <button class="chip" data-v="camo">Camo</button>
+              </div>
+            </div>
+            <div class="ctrl reveal">
+              <span class="mono">Fabric</span>
+              <div class="chips" id="sFabric">
+                <button class="chip is-on" data-v="cotton">Cotton</button>
+                <button class="chip" data-v="denim">Denim</button>
+                <button class="chip" data-v="silk">Silk</button>
+                <button class="chip" data-v="leather">Leather</button>
+                <button class="chip" data-v="linen">Linen</button>
+                <button class="chip" data-v="knit">Knit</button>
+                <button class="chip" data-v="velvet">Velvet</button>
+              </div>
+            </div>
+            <div class="ctrl reveal">
+              <div class="ctrl__row"><span class="mono">Hem</span><output class="mono" id="lenOut">Regular</output></div>
+              <input type="range" id="sLen" min="0" max="70" value="40" aria-label="Hem length" />
+            </div>
+            <div class="studio__actions reveal">
+              <button class="btn btn--accent magnetic" id="saveConcept" data-cursor="Save">Save as concept</button>
+              <button class="btn btn--ghost-ink magnetic" id="randomDesign" data-cursor="Roll">Surprise me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRACKER ============ -->
+    <section class="section section--ink spotlight" id="tracker">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow mono reveal">05 / Wear tracker</p>
+          <h2 class="h1 reveal">Wear more.<br /><em class="serif">Buy</em> less.</h2>
+        </div>
+
+        <div class="bento">
+          <article class="tile tile--wide tilt reveal">
+            <div class="tilt__glare"></div>
+            <header class="tile__head"><span class="mono">Last 15 weeks</span><span class="mono dim" id="streakTxt"></span></header>
+            <div class="heat" id="heat"></div>
+            <div class="heat__legend mono"><span>Not logged</span><i></i><i></i><i></i><i></i><span>Rewore a lot</span></div>
+          </article>
+
+          <article class="tile tilt reveal">
+            <div class="tilt__glare"></div>
+            <header class="tile__head"><span class="mono">Wardrobe worn, 90 days</span></header>
+            <div class="ring" id="ring">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring__bg"/><circle cx="60" cy="60" r="52" class="ring__fg" id="ringFg"/></svg>
+              <div class="ring__val"><span id="ringVal">0</span><small>%</small></div>
+            </div>
+            <p class="tile__foot">Up from 20% at signup.</p>
+          </article>
+
+          <article class="tile tilt reveal">
+            <div class="tilt__glare"></div>
+            <header class="tile__head"><span class="mono">Forgotten gems</span></header>
+            <ul class="gems" id="gems"></ul>
+          </article>
+
+          <article class="tile tilt reveal">
+            <div class="tilt__glare"></div>
+            <header class="tile__head"><span class="mono">Cost per wear</span></header>
+            <ul class="cpw" id="cpw"></ul>
+          </article>
+
+          <article class="tile tilt reveal">
+            <div class="tilt__glare"></div>
+            <header class="tile__head"><span class="mono">Gap finder</span></header>
+            <p class="tile__sub">One purchase that unlocks the most new outfits:</p>
+            <ul class="gap" id="gap"></ul>
+          </article>
+
+          <article class="tile tile--wide tilt reveal">
+            <div class="tilt__glare"></div>
+            <header class="tile__head"><span class="mono">Packing planner</span><output class="mono dim" id="tripOut">5 days</output></header>
+            <input type="range" id="trip" min="2" max="14" value="5" aria-label="Trip length in days" />
+            <div class="pack" id="pack"></div>
+            <p class="tile__foot" id="packTxt"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STYLE DNA ============ -->
+    <section class="section section--accent" id="dna">
+      <div class="wrap dna">
+        <div class="dna__copy">
+          <p class="eyebrow mono reveal">06 / Style DNA</p>
+          <h2 class="h1 reveal">Four questions.<br />One <em class="serif">archetype</em>.</h2>
+          <p class="section__lede reveal">Your answers seed the stylist's taste profile. The card is yours to share.</p>
+        </div>
+        <div class="quiz" id="quiz"></div>
+      </div>
+    </section>
+
+    <!-- ============ SOCIAL ============ -->
+    <section class="section section--ink" id="social">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow mono reveal">07 / Fun &amp; social</p>
+          <h2 class="h1 reveal">Bring your <em class="serif">people</em>.</h2>
+        </div>
+
+        <div class="social">
+          <article class="post tilt reveal">
+            <div class="tilt__glare"></div>
+            <div class="post__img" id="fitImg"></div>
+            <div class="post__meta">
+              <div><b>@ama.k</b><span class="mono dim"> · Fit check</span></div>
+              <p>Interview tomorrow. Is the blazer too much?</p>
+              <div class="votes" id="votes">
+                <button class="vote" data-k="fire"><span class="vote__ico">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/></svg></span><span class="vote__n">128</span></button>
+                <button class="vote" data-k="heart"><span class="vote__ico">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg></span><span class="vote__n">64</span></button>
+                <button class="vote" data-k="again"><span class="vote__ico">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><span class="vote__n">7</span></button>
+              </div>
+            </div>
+          </article>
+
+          <div class="social__list">
+            <div class="feat reveal"><span class="mono">Weekly</span><h3>Style challenges</h3><p>Monochrome Monday, Afro-futurism, Thrift flip. The community votes.</p></div>
+            <div class="feat reveal"><span class="mono">Friends</span><h3>Wardrobe swap</h3><p>Borrow your cousin's agbada for the wedding. VisionFit remembers who has what.</p></div>
+            <div class="feat reveal"><span class="mono">Group</span><h3>Twin mode</h3><p>Coordinate couples, friend groups or the whole aso-ebi crew around one palette.</p></div>
+            <div class="feat reveal"><span class="mono">3D</span><h3>Avatar runway</h3><p>Host a fashion show with your friends' avatars and export the clip.</p></div>
+            <div class="feat reveal"><span class="mono">Chat</span><h3>Stylist personas</h3>
+              <div class="persona" id="persona">
+                <div class="chips chips--dark" id="personaPick">
+                  <button class="chip is-on" data-v="hype">Hype friend</button>
+                  <button class="chip" data-v="editor">Strict editor</button>
+                  <button class="chip" data-v="grandma">Grandma</button>
+                </div>
+                <p class="persona__line" id="personaLine"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="badges reveal" id="badges"></div>
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section class="section section--bone" id="roadmap">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow mono reveal">08 / Roadmap</p>
+          <h2 class="h1 reveal">Ship the closet.<br />Then the <em class="serif">magic</em>.</h2>
+        </div>
+        <ol class="road">
+          <li class="road__step reveal"><span class="mono">Phase 1 · ~3 mo</span><h3>MVP</h3><p>Upload, auto-tagging, digital wardrobe, rule-based outfits, wear tracker.</p></li>
+          <li class="road__step reveal"><span class="mono">Phase 2 · ~2 mo</span><h3>Smart stylist</h3><p>ML ranking, weather and calendar, occasion mode, ratings, packing planner.</p></li>
+          <li class="road__step reveal"><span class="mono">Phase 3 · ~4 mo</span><h3>3D &amp; try-on</h3><p>Avatar creator, photo-to-3D garments, cloth physics, AR mirror.</p></li>
+          <li class="road__step reveal"><span class="mono">Phase 4 · ~3 mo</span><h3>Create &amp; connect</h3><p>Creative Studio, challenges, swaps, runway, creator marketplace.</p></li>
+        </ol>
+        <p class="privacy reveal"><span class="mono">Privacy</span> Body scans and photos are encrypted, processed on the device where possible, never used for training without opt-in, and deletable at any time.</p>
+      </div>
+    </section>
+
+    <!-- ============ CTA / FOOTER ============ -->
+    <footer class="foot spotlight">
+      <div class="rays rays--soft" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap foot__inner">
+        <h2 class="foot__title reveal">Get dressed<br />in <em class="serif">ten seconds</em>.</h2>
+        <form class="waitlist reveal" id="waitlist">
+          <input type="email" required placeholder="you@email.com" aria-label="Email" />
+          <button class="btn btn--accent magnetic" data-cursor="Join">Join the waitlist</button>
+        </form>
+        <p class="waitlist__msg mono" id="waitMsg"></p>
+      </div>
+      <div class="foot__word" aria-hidden="true">VISIONFIT</div>
+      <div class="wrap foot__base mono"><span>© 2026 VisionFit</span><span>See it. Style it. Wear it.</span></div>
+    </footer>
+  </main>
+
+  <button class="totop magnetic" id="toTop" aria-label="Back to top" data-cursor="Up">
+    <svg viewBox="0 0 48 48" class="totop__ring"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" id="toTopProg"/></svg>
+    <svg viewBox="0 0 16 16" width="16" height="16" class="totop__arrow"><path d="M8 13 V3 M3 8 L8 3 L13 8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+  </button>
+
+  <div class="toast mono" id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/garments.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
