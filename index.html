@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -17,8 +18,8 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#top" class="nav__logo" aria-label="VisionFit home">
-      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 6 L16 27 L28 6 L22 6 L16 17 L10 6 Z" fill="currentColor"/><circle cx="16" cy="6" r="3" fill="var(--accent)"/></svg>
-      <span>VisionFit</span>
+      <img src="assets/mark.png" alt="" width="44" height="22" class="nav__mark" />
+      <span>Vision<b class="accent">Fit</b></span>
     </a>
     <nav class="nav__links" aria-label="Primary">
       <div class="dropdown">
@@ -484,6 +485,7 @@
     <footer class="foot spotlight">
       <div class="rays rays--soft" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap foot__inner">
+        <img src="assets/logo.png" alt="VisionFit logo: See it. Style it. Wear it." class="foot__logo reveal" width="734" height="721" loading="lazy" />
         <h2 class="foot__title reveal">Get dressed<br />in <em class="serif">ten seconds</em>.</h2>
         <form class="waitlist reveal" id="waitlist">
           <input type="email" required placeholder="you@email.com" aria-label="Email" />
