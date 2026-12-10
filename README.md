@@ -2,6 +2,8 @@
 
 **See it. Style it. Wear it.**
 
+**Live demo:** https://reuben290.github.io/VisionFit/
+
 VisionFit turns the clothes you already own into a digital wardrobe. An AI stylist picks outfits for you, and an avatar of you wears them before you get dressed.
 
 This repo holds the interactive product site. It is plain HTML, CSS and JavaScript, so there is no build step.
